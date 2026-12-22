@@ -1,0 +1,41 @@
+@host = http://localhost:5115
+@ticketId = 00000000-0000-0000-0000-000000000000
+
+### Ustvari zahtevek (201) - vrnjeni id prilepi v @ticketId
+POST {{host}}/api/tickets
+Content-Type: application/json
+
+{ "title": "Prijava ne deluje", "description": "Po vnosu gesla dobim napako.", "priority": "High" }
+
+### Validacijska napaka (400)
+POST {{host}}/api/tickets
+Content-Type: application/json
+
+{ "title": "" }
+
+### Seznam
+GET {{host}}/api/tickets?page=1&pageSize=20&status=Open
+
+### Posamezen zahtevek (200 ali 404)
+GET {{host}}/api/tickets/{{ticketId}}
+
+### Posodobi
+PUT {{host}}/api/tickets/{{ticketId}}
+Content-Type: application/json
+
+{ "title": "Prijava ne deluje", "description": "Dopolnjen opis.", "priority": "Low" }
+
+### Zapri (drugi klic vrne 409)
+POST {{host}}/api/tickets/{{ticketId}}/close
+
+### Izbriši (204)
+DELETE {{host}}/api/tickets/{{ticketId}}
+
+### Krivulje
+POST {{host}}/api/CurveGenerator/generate
+Content-Type: application/json
+
+{ "startX": 0, "endX": 10, "step": 0.05, "includeCosine": false }
+
+### OpenAPI dokument
+GET {{host}}/openapi/v1.json

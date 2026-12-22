@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="ClaudeSupportAssistant.API/ClaudeSupportAssistant.API.csproj" />
+  <Project Path="ClaudeSupportAssistant.Tests/ClaudeSupportAssistant.Tests.csproj" />
+</Solution>

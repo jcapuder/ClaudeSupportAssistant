@@ -1,0 +1,16 @@
+services:
+  api:
+    build: ./ClaudeSupportAssistant.API
+    ports:
+      # Isti port kot v launchSettings.json; dostopno samo s tega računalnika.
+      - "127.0.0.1:5115:8080"
+    environment:
+      ASPNETCORE_ENVIRONMENT: Development
+    develop:
+      # "docker compose watch" ob spremembi kode znova zgradi in zažene API.
+      watch:
+        - action: rebuild
+          path: ./ClaudeSupportAssistant.API
+          ignore:
+            - bin/
+            - obj/
