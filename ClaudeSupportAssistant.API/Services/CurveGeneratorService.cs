@@ -9,9 +9,7 @@ public sealed class CurveGeneratorService : ICurveGeneratorService
     {
         using var plot = new Plot();
 
-        // Indeks namesto prištevanja koraka, da se napaka zaokroževanja ne kopiči.
-        var pointCount = (int)Math.Floor((request.EndX - request.StartX) / request.Step) + 1;
-        var xs = Enumerable.Range(0, pointCount).Select(i => request.StartX + i * request.Step).ToArray();
+        var xs = CalculateXValues(request.StartX, request.EndX, request.Step);
 
         if (request.IncludeSine)
             AddCurve(plot, xs, Math.Sin, "sin(x)", Colors.Red);
@@ -25,6 +23,15 @@ public sealed class CurveGeneratorService : ICurveGeneratorService
         plot.ShowLegend();
 
         return plot.GetImageBytes(request.Width, request.Height, ImageFormat.Png);
+    }
+
+    public static double[] CalculateXValues(double startX, double endX, double step)
+    {
+        // Toleranca, ker je npr. 0.3 / 0.1 malo manj kot 3 in bi sicer izgubili zadnjo točko.
+        var pointCount = (int)Math.Floor((endX - startX) / step + 1e-6) + 1;
+
+        // Indeks namesto prištevanja koraka, da se napaka zaokroževanja ne kopiči.
+        return Enumerable.Range(0, pointCount).Select(i => Math.Min(startX + i * step, endX)).ToArray();
     }
 
     private static void AddCurve(Plot plot, double[] xs, Func<double, double> function, string label, Color color)

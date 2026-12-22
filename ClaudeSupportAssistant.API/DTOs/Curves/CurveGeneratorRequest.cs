@@ -29,7 +29,7 @@ public record CurveGeneratorRequest : IValidatableObject
     {
         if (EndX <= StartX)
             yield return new ValidationResult("EndX mora biti večji od StartX.", [nameof(EndX)]);
-        else if ((EndX - StartX) / Step > MaxPoints)
+        else if ((EndX - StartX) / Step >= MaxPoints) // točk je ena več kot korakov
             yield return new ValidationResult(
                 $"Preveč točk (največ {MaxPoints}). Povečaj Step ali zmanjšaj območje.", [nameof(Step)]);
 

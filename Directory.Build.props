@@ -1,0 +1,10 @@
+<Project>
+  <PropertyGroup>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <!-- CA1848, CA1873: LoggerMessage bi pri tej količini logov le zapletel kodo. CA1707: podčrtaji so dogovor za imena testov. -->
+    <NoWarn>$(NoWarn);CA1848;CA1873;CA1707</NoWarn>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <!-- Novo objavljena ranljivost paketa naj opozori, ne pa ustavi gradnje. -->
+    <WarningsNotAsErrors>$(WarningsNotAsErrors);NU1901;NU1902;NU1903;NU1904</WarningsNotAsErrors>
+  </PropertyGroup>
+</Project>
